@@ -59,3 +59,14 @@ export const loginUser = async(email:string, password:string) =>{
     return { user, accessToken, refreshToken };
 
 }
+
+export const logoutUser = async(userId:string) =>{
+    const user = await User.findById(userId);
+
+    if(!user){
+        throw new Error("Invalid Credentials, user not found.");
+    }
+
+    user.refreshToken = undefined;
+    await user.save();
+}
